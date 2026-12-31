@@ -110,6 +110,34 @@ button,input,textarea{touch-action:manipulation}
 }
 @media(prefers-reduced-motion:reduce){.scroll-progress{display:none}}
 
+.market-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0}
+.market-search{flex:1;min-width:180px;background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text)}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.template-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#141a30,#0d1020);transition:.25s}
+.template-card:hover{transform:translateY(-3px);border-color:#9db2ff66}
+.template-art{height:145px;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 70% 20%,#58658b66,transparent 45%),linear-gradient(140deg,#222d4b,#11172a)}
+.template-art span{font:10px "DM Mono";letter-spacing:.15em;color:#d9e4ff99}
+.template-meta{padding:15px}.template-meta h3{margin:0 0 7px;font-size:15px}.template-meta p{margin:0;color:var(--muted);font-size:11px;line-height:1.65;min-height:36px}
+.template-tags{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:10px;color:#aab7dc}
+.template-actions{display:flex;gap:7px;margin-top:13px}.template-actions .btn{flex:1;padding:10px 8px;font-size:10px}
+.editor-modes{display:flex;gap:5px;padding:5px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);width:max-content;max-width:100%;margin:15px 0}
+.editor-modes button{border:0;background:transparent;color:var(--muted);padding:9px 14px;border-radius:8px;font-size:11px}
+.editor-modes button.active{background:#dfe7ff;color:#0a1024;font-weight:800}
+.visual-workspace{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px;align-items:start}
+.visual-stage{min-width:0;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.visual-stage iframe{width:100%;height:66vh;min-height:440px;border:0;display:block;background:white}
+.visual-inspector{position:sticky;top:85px;padding:15px;border:1px solid var(--line);border-radius:14px;background:#111629}
+.visual-inspector h3{margin:0 0 5px;font-size:13px}.visual-inspector .field{margin-top:13px}
+.visual-inspector .field label{display:block;margin-bottom:6px;font-size:10px;color:var(--muted)}
+.visual-inspector input,.visual-inspector select{width:100%;min-width:0;background:#080b18;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px;font-size:12px}
+.visual-inspector input[type=color]{height:38px;padding:3px}
+.visual-block-list{display:grid;gap:7px;margin:10px 0}
+.visual-block{padding:10px;border:1px solid var(--line);border-radius:10px;background:#ffffff06;text-align:left;color:var(--text);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.visual-block.active{border-color:#9db2ff;background:#9db2ff18}
+.visual-tools{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.visual-tools .btn{font-size:10px;padding:9px 11px}
+.visual-hint{font-size:10px;line-height:1.7;color:var(--muted);margin:12px 0 0}
+@media(max-width:900px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-workspace{grid-template-columns:1fr}.visual-inspector{position:static}.visual-stage iframe{height:58vh;min-height:390px}}
+@media(max-width:560px){.market-grid{grid-template-columns:1fr}.template-art{height:125px}.market-search{flex-basis:100%}.visual-stage iframe{height:55vh;min-height:350px}.editor-modes{width:100%}.editor-modes button{flex:1;padding:10px 7px}.visual-tools .btn{flex:1}}
 </style></head><body><canvas id="stars"></canvas><div class="noise"></div><div class="scroll-progress"></div>
 <div id="intro">
 <header class="top"><a class="brand" href="#"> <span class="mark"></span> HOSPACE</a><nav><a href="#about">ABOUT</a><a href="#features">FEATURES</a><a href="#how">HOW IT WORKS</a></nav><button class="pill" onclick="openLogin()">내 공간 만들기 ↗</button></header>
@@ -128,15 +156,15 @@ button,input,textarea{touch-action:manipulation}
 <section class="intro-section" id="how"><div class="kicker">03 — SIMPLE FLOW</div><h2>주소를 정하고,<br>만들고, <span class="grad">공개하세요.</span></h2><p>로그인 후 대시보드에서 주소를 신청하고 페이지를 제작할 수 있습니다. 지금은 브라우저에서 동작하는 데모이며, 실제 계정과 인터넷 공개는 백엔드 연결 후 제공됩니다.</p></section>
 <section class="cta"><div class="kicker">YOUR UNIVERSE IS WAITING</div><h2>YOUR SPACE<br><span class="grad">STARTS HERE.</span></h2><p>당신의 아이디어가 머무를 곳. HOSPACE에서 시작하세요.</p><button class="primary" onclick="openLogin()">HOSPACE 시작하기 ↗</button></section>
 <footer class="footer"><b>HOSPACE</b><span>YOUR SPACE ON THE INTERNET.</span><span>© 2026 HOSPACE</span></footer></div>
-<div id="app" class="hidden"><header class="appbar"><a class="brand" href="#" onclick="go('home');return false"><span class="mark"></span> HOSPACE</a><div style="display:flex;gap:12px;align-items:center"><span class="user-chip" id="userChip">DEMO USER</span><button class="btn" onclick="logout()">로그아웃</button></div></header><div class="layout"><aside class="sidebar"><div class="side-label">WORKSPACE</div><button class="side-link active" data-page="home" onclick="go('home')"><span>⌂</span> 대시보드</button><button class="side-link" data-page="sites" onclick="go('sites')"><span>▤</span> 내 사이트</button><button class="side-link" data-page="create" onclick="go('create')"><span>＋</span> 주소 신청</button><div class="side-label">ACCOUNT</div><button class="side-link" data-page="settings" onclick="go('settings')"><span>⚙</span> 계정 설정</button></aside><main class="main" id="view"></main></div></div>
+<div id="app" class="hidden"><header class="appbar"><a class="brand" href="#" onclick="go('home');return false"><span class="mark"></span> HOSPACE</a><div style="display:flex;gap:12px;align-items:center"><span class="user-chip" id="userChip">DEMO USER</span><button class="btn" onclick="logout()">로그아웃</button></div></header><div class="layout"><aside class="sidebar"><div class="side-label">WORKSPACE</div><button class="side-link active" data-page="home" onclick="go('home')"><span>⌂</span> 대시보드</button><button class="side-link" data-page="sites" onclick="go('sites')"><span>▤</span> 내 사이트</button><button class="side-link" data-page="templates" onclick="go('templates')"><span>▧</span> 템플릿 마켓</button><button class="side-link" data-page="create" onclick="go('create')"><span>＋</span> 주소 신청</button><div class="side-label">ACCOUNT</div><button class="side-link" data-page="settings" onclick="go('settings')"><span>⚙</span> 계정 설정</button></aside><main class="main" id="view"></main></div></div>
 <div class="overlay hidden" id="loginModal"><div class="modal auth-modal"><button class="modal-close" onclick="closeLogin()" aria-label="닫기">×</button><div class="mono">WELCOME TO HOSPACE</div><h2>어떤 계정으로 시작할까요?</h2><p>로그인 방식은 서로 독립적으로 작동합니다.</p><button class="auth-provider discord-provider" onclick="loginDiscord()"><span class="provider-icon">D</span><span><strong>Discord로 계속하기</strong><small>디스코드 계정 사용</small></span><span class="provider-arrow">↗</span></button><div class="auth-divider"><span>또는 TEND GROUP 계정</span></div><div class="field"><label for="loginEmail">이메일</label><input id="loginEmail" type="email" autocomplete="username" placeholder="account@example.com"></div><div class="field"><label for="loginPassword">비밀번호</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="비밀번호 입력" onkeydown="if(event.key==='Enter')loginTend()"></div><button class="btn primary-btn auth-submit" onclick="loginTend()">TEND GROUP 계정으로 로그인</button><p class="auth-foot">계정이 없나요? <a href="https://tendsite.shop/account/" target="_blank" rel="noopener">TEND Account에서 만들기 ↗</a></p><p class="auth-error" id="authError" role="alert"></p></div></div>
-<div class="overlay hidden" id="createModal"><div class="modal"><div class="mono">NEW WEB SPACE</div><h2>새로운 주소 신청</h2><p>주소는 영문 소문자, 숫자, 하이픈으로 3~30자까지 만들 수 있습니다.</p><div class="field"><label>사이트 이름</label><input id="siteName" maxlength="35" placeholder="예: My Portfolio"></div><div class="field"><label>원하는 주소</label><div style="display:flex;align-items:center;gap:7px"><input id="siteSlug" maxlength="30" placeholder="my-space" style="min-width:0"><span class="muted">.hospace</span></div></div><div id="slugResult" class="muted">주소를 입력하면 사용 가능 여부를 확인합니다.</div><div class="modal-actions"><button class="btn" onclick="closeCreate()">취소</button><button class="btn primary-btn" onclick="createSite()">주소 신청하기 ↗</button></div></div></div><div class="toast" id="toast"></div>
+<div class="overlay hidden" id="createModal"><div class="modal"><div class="mono">NEW WEB SPACE</div><h2>새로운 주소 신청</h2><p>주소는 영문 소문자, 숫자, 하이픈으로 3~30자까지 만들 수 있습니다.</p><div class="field"><label>사이트 이름</label><input id="siteName" maxlength="35" placeholder="예: My Portfolio"></div><div class="field"><label>원하는 주소</label><div style="display:flex;align-items:center;gap:7px"><input id="siteSlug" maxlength="30" placeholder="my-space" style="min-width:0"><span class="muted">.hospace</span></div></div><div id="slugResult" class="muted">주소를 입력하면 사용 가능 여부를 확인합니다.</div><div class="modal-actions"><button class="btn" onclick="closeCreate()">취소</button><button class="btn primary-btn" onclick="createSite()">주소 신청하기 ↗</button></div></div></div><div class="overlay hidden" id="shareTemplateModal"><div class="modal"><div class="mono">HOSPACE COMMUNITY</div><h2>템플릿으로 공유</h2><p>내 사이트를 다른 사용자도 복제해 사용할 수 있도록 공개합니다.</p><div class="field"><label>템플릿 이름</label><input id="templateName" maxlength="60" placeholder="예: 미니멀 포트폴리오"></div><div class="field"><label>설명</label><textarea id="templateDescription" maxlength="500" rows="3" placeholder="템플릿의 특징을 소개해 주세요."></textarea></div><div class="field"><label>분류</label><select id="templateCategory"><option>포트폴리오</option><option>개인 홈페이지</option><option>소개 페이지</option><option>랜딩 페이지</option><option>커뮤니티</option><option>블로그</option><option>기타</option></select></div><div class="modal-actions"><button class="btn" onclick="closeShareTemplate()">취소</button><button class="btn primary-btn" onclick="publishTemplate()">마켓에 공개하기</button></div></div></div><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL='https://jdzkfwstfdhumxaahltu.supabase.co';
 const SUPABASE_KEY='sb_publishable_iy5gzAfji-A37-jrTc2Blw_0vWMDumm';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storageKey:'hospace-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-let session=null,user=null,sitesData=[],current=null,tab='html',profileName='';
+let session=null,user=null,sitesData=[],current=null,tab='html',profileName='',templateData=[],pendingTemplate=null,editorMode='visual',selectedBlock=0;
 const RESERVED=['admin','api','dashboard','login','logout','signup','settings','support','www','hospace','tend','account','assets','auth'];
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -220,7 +248,7 @@ function composeDocument(s){
 function goNow(page){
  if(!user){openLogin();return}
  document.querySelectorAll('.side-link').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- if(page==='home')home();if(page==='sites')sites();if(page==='create')createPage();if(page==='settings')settings();if(page==='editor')editor();
+ if(page==='home')home();if(page==='sites')sites();if(page==='templates')templates();if(page==='create')createPage();if(page==='settings')settings();if(page==='editor')editor();
 }
 function go(page){if(document.startViewTransition){document.startViewTransition(()=>goNow(page))}else goNow(page)}
 function siteRows(){
