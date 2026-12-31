@@ -296,8 +296,139 @@ function editSite(id){current=id;go('editor')}
 function getSite(){return sitesData.find(s=>s.id===current)}
 function editor(){
  const s=getSite();if(!s){go('sites');return}
- $('view').innerHTML='<div class="mono">SITE WORKSPACE / EDITOR</div><div style="display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap"><div><h1 class="page-title">'+esc(s.name)+'</h1><p class="sub">hospace.tendsite.shop/'+esc(s.slug)+'</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="preview()">미리보기 ↗</button><button class="btn primary-btn" onclick="togglePublish()">'+(s.published?'비공개로 전환':'게시하기')+'</button></div></div><div class="panel"><div class="tabs"><button class="'+(tab==='html'?'active':'')+'" onclick="setTab(\'html\')">HTML</button><button class="'+(tab==='css'?'active':'')+'" onclick="setTab(\'css\')">CSS</button><button class="'+(tab==='js'?'active':'')+'" onclick="setTab(\'js\')">JavaScript</button></div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><span class="muted">저장하면 계정에 연결되어 다른 기기에서도 이어서 편집할 수 있습니다.</span><div style="display:flex;gap:7px;flex-wrap:wrap"><label class="btn">파일 불러오기<input id="fileInput" type="file" accept=".html,.htm,.css,.js" hidden></label><button class="btn primary-btn" onclick="saveCode()">저장하기</button></div></div></div><div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="renameSite()">사이트 정보 변경</button><button class="btn" onclick="deleteSite()">사이트 삭제</button></div><p class="muted" style="margin-top:14px">공개 주소: <a href="'+publicUrl(s.slug)+'" target="_blank" rel="noopener" style="text-decoration:underline">'+esc(publicUrl(s.slug))+'</a></p>';
- loadCode();$('fileInput').addEventListener('change',importFile);
+ $('view').innerHTML='<div class="mono">SITE WORKSPACE / DESIGN STUDIO</div><div style="display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap"><div><h1 class="page-title">'+esc(s.name)+'</h1><p class="sub">'+esc(publicUrl(s.slug))+'</p></div><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn" onclick="preview()">미리보기 ↗</button><button class="btn" onclick="openShareTemplate()">템플릿 공유</button><button class="btn primary-btn" onclick="togglePublish()">'+(s.published?'비공개로 전환':'게시하기')+'</button></div></div><div class="editor-modes"><button class="'+(editorMode==='visual'?'active':'')+'" onclick="switchEditorMode(\'visual\')">시각 편집</button><button class="'+(editorMode==='code'?'active':'')+'" onclick="switchEditorMode(\'code\')">HTML / CSS / JS</button></div><div id="visualEditor" class="'+(editorMode==='visual'?'':'hidden')+'"><div class="visual-tools"><button class="btn" onclick="addVisualBlock(\'heading\')">＋ 제목</button><button class="btn" onclick="addVisualBlock(\'text\')">＋ 텍스트</button><button class="btn" onclick="addVisualBlock(\'image\')">＋ 이미지</button><button class="btn" onclick="addVisualBlock(\'button\')">＋ 버튼</button><label class="btn">HTML 업로드<input id="visualFileInput" type="file" accept=".html,.htm,text/html" hidden></label><button class="btn primary-btn" onclick="saveVisual()">저장하기</button></div><div class="visual-workspace"><div class="visual-stage"><iframe id="visualFrame" title="시각 편집 미리보기" sandbox></iframe></div><aside class="visual-inspector"><h3>페이지 요소</h3><p class="muted">수정할 요소를 선택하세요.</p><div class="visual-block-list" id="visualBlockList"></div><div class="field"><label>텍스트 내용</label><textarea id="visualText" rows="4" style="min-height:90px" placeholder="선택한 요소의 텍스트"></textarea></div><div class="field"><label>글자 색상</label><input id="visualColor" type="color" value="#222222"></div><div class="field"><label>배경 색상</label><input id="visualBackground" type="color" value="#ffffff"></div><div class="field"><label>글자 크기 (px)</label><input id="visualFontSize" type="number" min="8" max="120" value="18"></div><div class="field"><label>정렬</label><select id="visualAlign"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></div><div class="visual-tools"><button class="btn" onclick="moveVisualBlock(-1)">위로</button><button class="btn" onclick="moveVisualBlock(1)">아래로</button><button class="btn" onclick="deleteVisualBlock()">삭제</button><button class="btn primary-btn" onclick="applyVisualEdit()">요소 적용</button></div><p class="visual-hint">HTML 파일을 올리면 페이지의 주요 요소를 불러와 수정할 수 있습니다. 세부 디자인은 오른쪽 속성에서 조정하세요.</p></aside></div></div><div id="codeEditor" class="'+(editorMode==='code'?'':'hidden')+'"><div class="panel"><div class="tabs"><button class="'+(tab==='html'?'active':'')+'" onclick="setTab(\'html\')">HTML</button><button class="'+(tab==='css'?'active':'')+'" onclick="setTab(\'css\')">CSS</button><button class="'+(tab==='js'?'active':'')+'" onclick="setTab(\'js\')">JavaScript</button></div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><span class="muted">코드를 직접 작성하거나 HTML/CSS/JS 파일을 불러올 수 있습니다.</span><div style="display:flex;gap:7px;flex-wrap:wrap"><label class="btn">파일 업로드<input id="fileInput" type="file" accept=".html,.htm,.css,.js,text/html,text/css,application/javascript" hidden></label><button class="btn primary-btn" onclick="saveCode()">저장하기</button></div></div></div></div><div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="renameSite()">사이트 정보 변경</button><button class="btn" onclick="deleteSite()">사이트 삭제</button></div>';
+ if(editorMode==='code'){loadCode();$('fileInput').addEventListener('change',importFile)}else refreshVisual();
+}
+function switchEditorMode(mode){
+ if(mode===editorMode)return;
+ const s=getSite();if(!s)return;
+ if(editorMode==='code'&&$('code'))s[tab]=$('code').value;
+ editorMode=mode;editor();
+}
+function parseVisualDoc(){const s=getSite();return new DOMParser().parseFromString(s?.html||'<!doctype html><html><body></body></html>','text/html')}
+function visualChildren(doc){return Array.from(doc.body.children)}
+function refreshVisual(){
+ const s=getSite();if(!s)return;
+ const frame=$('visualFrame');if(frame)frame.srcdoc=composeDocument(s);
+ renderVisualBlocks();
+ const upload=$('visualFileInput');if(upload)upload.addEventListener('change',importVisualHtml);
+}
+function renderVisualBlocks(){
+ const list=$('visualBlockList');if(!list)return;
+ const doc=parseVisualDoc(),children=visualChildren(doc);
+ if(!children.length){list.innerHTML='<div class="muted">페이지 요소가 없습니다. 위의 ＋ 버튼으로 추가하세요.</div>';return}
+ if(selectedBlock>=children.length)selectedBlock=children.length-1;
+ list.innerHTML=children.map((el,i)=>'<button class="visual-block '+(i===selectedBlock?'active':'')+'" onclick="selectVisualBlock('+i+')">'+(i+1)+'. '+esc(el.tagName.toLowerCase())+' — '+esc((el.innerText||el.textContent||'요소').trim().replace(/\s+/g,' ').slice(0,38))+'</button>').join('');
+ selectVisualBlock(selectedBlock,false);
+}
+function selectVisualBlock(index,rerender=true){
+ const doc=parseVisualDoc(),children=visualChildren(doc),el=children[index];if(!el)return;
+ selectedBlock=index;
+ if($('visualText'))$('visualText').value=(el.innerText||el.textContent||'').trim();
+ if($('visualColor'))$('visualColor').value=rgbHex(el.style.color||'#222222');
+ if($('visualBackground'))$('visualBackground').value=rgbHex(el.style.backgroundColor||'#ffffff');
+ if($('visualFontSize'))$('visualFontSize').value=parseInt(el.style.fontSize)||18;
+ if($('visualAlign'))$('visualAlign').value=el.style.textAlign||'left';
+ if(rerender)renderVisualBlockButtonsOnly();
+}
+function renderVisualBlockButtonsOnly(){
+ const list=$('visualBlockList');if(!list)return;
+ const children=visualChildren(parseVisualDoc());
+ list.innerHTML=children.map((el,i)=>'<button class="visual-block '+(i===selectedBlock?'active':'')+'" onclick="selectVisualBlock('+i+')">'+(i+1)+'. '+esc(el.tagName.toLowerCase())+' — '+esc((el.innerText||el.textContent||'요소').trim().replace(/\s+/g,' ').slice(0,38))+'</button>').join('');
+}
+function rgbHex(value){
+ if(!value)return '#ffffff';if(value[0]==='#')return value.slice(0,7);
+ const m=value.match(/\d+/g);return m&&m.length>=3?'#'+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join(''):'#ffffff';
+}
+function applyVisualEdit(){
+ const s=getSite();if(!s)return;const doc=parseVisualDoc(),el=visualChildren(doc)[selectedBlock];if(!el)return;
+ const text=$('visualText').value;
+ if(el.children.length===0)el.textContent=text;else if(text!==((el.innerText||el.textContent||'').trim()))el.textContent=text;
+ el.style.color=$('visualColor').value;el.style.backgroundColor=$('visualBackground').value;
+ const size=Math.max(8,Math.min(120,Number($('visualFontSize').value)||18));el.style.fontSize=size+'px';el.style.textAlign=$('visualAlign').value;
+ s.html='<!doctype html>\n'+doc.documentElement.outerHTML;
+ refreshVisual();toast('선택한 요소를 수정했어요.');
+}
+function addVisualBlock(type){
+ const s=getSite();if(!s)return;const doc=parseVisualDoc(),body=doc.body;
+ const snippets={
+ heading:'<section style="padding:64px 24px;text-align:center;font-family:system-ui"><h1 style="font-size:42px;color:#172033">새로운 제목</h1></section>',
+ text:'<section style="padding:24px;max-width:800px;margin:auto;font-family:system-ui"><p style="font-size:17px;line-height:1.8;color:#333">여기에 소개 문구를 입력하세요.</p></section>',
+ image:'<section style="padding:24px;text-align:center"><img src="https://placehold.co/1000x500?text=Your+Image" alt="이미지 설명" style="max-width:100%;height:auto;border-radius:16px"></section>',
+ button:'<section style="padding:24px;text-align:center"><a href="#" style="display:inline-block;padding:14px 24px;border-radius:999px;background:#172033;color:white;text-decoration:none;font-family:system-ui">버튼 텍스트</a></section>'
+ };
+ const wrap=doc.createElement('div');wrap.innerHTML=snippets[type];while(wrap.firstChild)body.appendChild(wrap.firstChild);
+ s.html='<!doctype html>\n'+doc.documentElement.outerHTML;selectedBlock=visualChildren(doc).length-1;refreshVisual();toast('새 요소를 추가했어요.');
+}
+function moveVisualBlock(direction){
+ const s=getSite(),doc=parseVisualDoc(),children=visualChildren(doc),el=children[selectedBlock],target=children[selectedBlock+direction];if(!s||!el||!target)return;
+ if(direction<0)target.before(el);else target.after(el);
+ selectedBlock+=direction;s.html='<!doctype html>\n'+doc.documentElement.outerHTML;refreshVisual();
+}
+function deleteVisualBlock(){
+ const s=getSite(),doc=parseVisualDoc(),el=visualChildren(doc)[selectedBlock];if(!s||!el)return;
+ el.remove();selectedBlock=Math.max(0,selectedBlock-1);s.html='<!doctype html>\n'+doc.documentElement.outerHTML;refreshVisual();
+}
+function importVisualHtml(e){
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(file.size>1024*1024){toast('HTML 파일은 1MB 이하만 업로드할 수 있어요.');e.target.value='';return}
+ if(!/\.html?$/i.test(file.name)){toast('HTML 파일만 업로드할 수 있어요.');e.target.value='';return}
+ const reader=new FileReader();reader.onload=()=>{const s=getSite();if(!s)return;s.html=String(reader.result||'');selectedBlock=0;refreshVisual();toast('HTML 파일을 불러왔어요. 편집 후 저장해 주세요.')};reader.readAsText(file);e.target.value='';
+}
+async function saveVisual(){
+ const s=getSite();if(!s)return;
+ const {data,error}=await db.from('hospace_sites').update({html:s.html,css:s.css,js:s.js,updated_at:new Date().toISOString()}).eq('id',s.id).eq('owner_id',user.id).select().single();
+ if(error){toast('디자인을 저장하지 못했어요.');console.error(error);return}
+ Object.assign(s,data);toast('디자인을 저장했어요.');
+}
+function openShareTemplate(){
+ const s=getSite();if(!s||!user){openLogin();return}
+ $('templateName').value=s.name;$('templateDescription').value='';$('templateCategory').value='기타';$('shareTemplateModal').classList.remove('hidden');
+}
+function closeShareTemplate(){$('shareTemplateModal').classList.add('hidden')}
+async function publishTemplate(){
+ const s=getSite();if(!s||!user)return;
+ if(editorMode==='code'&&$('code'))s[tab]=$('code').value;
+ const name=$('templateName').value.trim(),description=$('templateDescription').value.trim(),category=$('templateCategory').value;
+ if(!name){toast('템플릿 이름을 입력해 주세요.');return}
+ const {data,error}=await db.from('hospace_templates').insert({owner_id:user.id,name,description,category,html:s.html,css:s.css,js:s.js,published:true}).select().single();
+ if(error){toast('템플릿을 공개하지 못했어요.');console.error(error);return}
+ templateData.unshift(data);closeShareTemplate();toast('템플릿 마켓에 공개했어요.');go('templates');
+}
+async function templates(){
+ $('view').innerHTML='<div class="mono">COMMUNITY / TEMPLATE MARKET</div><h1 class="page-title">다른 사람의 디자인에서 시작하세요.</h1><p class="sub">사람들이 공유한 템플릿을 복제하고 내 취향대로 바꿔 보세요.</p><div class="market-toolbar"><input class="market-search" id="templateSearch" placeholder="템플릿 이름, 설명 검색..." oninput="renderTemplates()"><select class="market-search" id="templateCategoryFilter" onchange="renderTemplates()" style="max-width:180px"><option value="">모든 분류</option><option>포트폴리오</option><option>개인 홈페이지</option><option>소개 페이지</option><option>랜딩 페이지</option><option>커뮤니티</option><option>블로그</option><option>기타</option></select><button class="btn" onclick="loadTemplates()">새로고침 ↻</button></div><div id="templateGrid"><div class="empty">템플릿을 불러오는 중...</div></div>';
+ await loadTemplates();
+}
+async function loadTemplates(){
+ const grid=$('templateGrid');if(!grid)return;
+ const {data,error}=await db.from('hospace_templates').select('id,owner_id,name,description,category,html,css,js,uses_count,created_at').eq('published',true).order('uses_count',{ascending:false}).order('created_at',{ascending:false}).limit(100);
+ if(error){grid.innerHTML='<div class="empty">템플릿을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</div>';console.error(error);return}
+ templateData=data||[];renderTemplates();
+}
+function renderTemplates(){
+ const grid=$('templateGrid');if(!grid)return;
+ const q=($('templateSearch')?.value||'').trim().toLowerCase(),cat=$('templateCategoryFilter')?.value||'';
+ const list=templateData.filter(t=>(!cat||t.category===cat)&&(!q||(t.name+' '+t.description+' '+t.category).toLowerCase().includes(q)));
+ if(!list.length){grid.innerHTML='<div class="empty">조건에 맞는 템플릿이 없습니다. 첫 번째 템플릿을 공유해 보세요.</div>';return}
+ grid.innerHTML='<div class="market-grid">'+list.map(t=>'<article class="template-card"><div class="template-art"><span>HOSPACE TEMPLATE / '+esc(t.category)+'</span></div><div class="template-meta"><h3>'+esc(t.name)+'</h3><p>'+esc(t.description||'설명이 없는 템플릿입니다.')+'</p><div class="template-tags"><span>'+esc(t.category)+'</span><span>사용 '+Number(t.uses_count||0)+'회</span></div><div class="template-actions"><button class="btn" onclick="previewTemplate(\''+t.id+'\')">미리보기</button><button class="btn primary-btn" onclick="useTemplate(\''+t.id+'\')">사용하기</button></div>'+(user&&t.owner_id===user.id?'<div class="template-actions"><button class="btn" onclick="removeTemplate(\''+t.id+'\')">내 템플릿 삭제</button></div>':'')+'</div></article>').join('')+'</div>';
+}
+function previewTemplate(id){
+ const t=templateData.find(x=>x.id===id);if(!t)return;const w=window.open('','_blank');if(!w){toast('팝업을 허용해 주세요.');return}
+ const safe=composeDocument(t).replace('<head>','<head><meta http-equiv="Content-Security-Policy" content="default-src * data: blob:; script-src \'none\'; object-src \'none\'">');
+ w.document.open();w.document.write(safe);w.document.close();
+}
+function useTemplate(id){
+ if(!user){openLogin();return}
+ const t=templateData.find(x=>x.id===id);if(!t)return;pendingTemplate=t;
+ $('siteName').value=t.name+' (내 버전)';
+ $('siteSlug').value=(t.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,20)||'my-template')+'-'+String(Date.now()).slice(-4);
+ $('slugResult').textContent='템플릿이 적용된 새 사이트를 만들 준비가 됐어요.';$('createModal').classList.remove('hidden');
+}
+async function removeTemplate(id){
+ const t=templateData.find(x=>x.id===id);if(!t||!confirm('이 템플릿을 마켓에서 삭제할까요?'))return;
+ const {error}=await db.from('hospace_templates').delete().eq('id',id).eq('owner_id',user.id);
+ if(error){toast('템플릿을 삭제하지 못했어요.');return}
+ templateData=templateData.filter(x=>x.id!==id);renderTemplates();toast('템플릿을 삭제했어요.');
 }
 function publicUrl(slug){return location.origin+location.pathname+'?site='+encodeURIComponent(slug)}
 function loadCode(){const s=getSite();if($('code'))$('code').value=s?.[tab]||''}
