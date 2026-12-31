@@ -25,6 +25,91 @@
 @keyframes pulse-space{50%{transform:scale(1.12);opacity:.65}}@keyframes slow-orbit{to{transform:rotate(360deg)}}
 @media(max-width:800px){.cosmos-story{padding:90px 24px 45px}.story-head{margin-bottom:35px}.story-track{display:flex;flex-direction:column;gap:20px}.story-sticky{position:relative;top:auto;width:100%;height:380px;min-height:380px}.story-visual{min-height:360px}.story-steps{padding:0}.story-step{min-height:260px;padding:35px 0}.story-step.is-active{transform:none}.manifesto{padding:90px 24px}.manifesto p{margin:45px 0}.mini-window{height:260px}.story-step:after{font-size:42px}}
 @media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;filter:none}.story-step{opacity:1}}
+
+/* HOSPACE responsive + authentication */
+html,body{max-width:100%;overflow-x:hidden}
+button,input,textarea{touch-action:manipulation}
+.modal{position:relative;max-height:min(88dvh,760px);overflow-y:auto;overscroll-behavior:contain}
+.auth-modal{width:min(440px,100%);padding:clamp(20px,5vw,30px)}
+.modal-close{position:absolute;right:16px;top:12px;border:0;background:transparent;color:#9ca8c8;font-size:28px;line-height:1;padding:5px}
+.auth-provider{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:14px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff08;color:#f2f4ff;margin:18px 0 8px}
+.auth-provider:hover{border-color:#aabaff88;background:#aabaff12}
+.provider-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#5865f2;font-weight:900;font-size:19px}
+.auth-provider strong,.auth-provider small{display:block}
+.auth-provider strong{font-size:13px}.auth-provider small{font-size:10px;color:#9aa6c5;margin-top:4px}
+.provider-arrow{margin-left:auto;color:#aebeff}
+.auth-divider{display:flex;align-items:center;gap:12px;color:#8792b1;font-size:10px;margin:20px 0 8px}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#ffffff18;flex:1}
+.auth-submit{width:100%;padding:13px}
+.auth-foot{font-size:10px!important;text-align:center;margin:16px 0 0!important}
+.auth-foot a{color:#c5d3ff;text-decoration:underline;text-underline-offset:3px}
+.auth-error{color:#ff9bab!important;min-height:0;margin:8px 0 0!important}
+.auth-error:empty{display:none}
+.site-url{overflow-wrap:anywhere}
+.main,.panel,.site,.layout,.appbar{min-width:0}
+#app{width:100%;overflow:hidden}
+#app .user-chip{max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app .appbar{padding-inline:clamp(14px,4vw,48px);gap:10px}
+#app .main{padding:clamp(18px,4vw,42px) clamp(14px,4vw,70px)}
+#app .site{flex-wrap:wrap}
+#app .site>div:first-child{min-width:0;max-width:100%}
+#app .site>div:last-child{margin-left:auto;flex-wrap:wrap}
+#app .field input,#app .field textarea{min-width:0;max-width:100%}
+#app .field textarea{min-height:45dvh;font-size:12px;line-height:1.6;tab-size:2}
+#app .panel{padding:clamp(14px,3vw,20px)}
+#app .page-title{font-size:clamp(25px,6vw,32px);overflow-wrap:anywhere}
+#app .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.public-view{min-height:100dvh;background:#080a16;color:#f2f4ff}
+.public-toolbar{position:sticky;top:0;z-index:10;padding:12px 16px;background:#080a16ed;border-bottom:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.public-frame{display:block;width:100%;height:calc(100dvh - 58px);border:0;background:white}
+@media(max-width:800px){
+ #intro .top{height:64px;padding-inline:18px}
+ #intro .hero{min-height:auto;padding:36px 20px 58px;gap:14px}
+ #intro .hero h1{font-size:clamp(46px,13vw,76px)}
+ #intro .hero p{font-size:13px;line-height:1.8}
+ #intro .universe{height:clamp(230px,65vw,330px);min-height:0}
+ #intro .planet{width:min(60vw,270px)}
+ #intro .actions{gap:9px}
+ #intro .primary,#intro .secondary{padding:13px 16px;font-size:11px}
+ #intro .intro-section{padding:76px 22px}
+ #intro .story-sticky{height:310px;min-height:310px}
+ #intro .story-visual{min-height:300px}
+ #intro .story-step{min-height:220px}
+ #intro .manifesto p{font-size:clamp(58px,15vw,100px)}
+ #app .appbar{height:auto;min-height:62px;padding-block:10px}
+ #app .appbar .brand{font-size:12px;gap:8px;letter-spacing:.12em}
+ #app .appbar .mark{width:24px;height:24px}
+ #app .appbar>div{gap:7px!important}
+ #app .user-chip{font-size:9px;padding:8px 9px}
+ #app .appbar .btn{font-size:10px;padding:9px 10px}
+ #app .layout{display:block;min-height:calc(100dvh - 62px)}
+ #app .sidebar{position:sticky;top:0;z-index:8;height:auto;display:flex;align-items:center;gap:3px;padding:8px 10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;background:#080a16f2;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+ #app .sidebar::-webkit-scrollbar{display:none}
+ #app .side-label{display:none}
+ #app .side-link{flex:0 0 auto;white-space:nowrap;margin:0;padding:10px 12px;font-size:11px}
+ #app .main{padding:24px 14px 42px}
+ #app .stats{gap:7px;margin:20px 0}
+ #app .stat{padding:12px 10px;border-radius:12px}
+ #app .stat small{font-size:8px;letter-spacing:.04em}
+ #app .stat strong{font-size:21px}
+ #app .site{gap:10px;padding:12px}
+ #app .site>div:last-child{gap:8px}
+ #app .site .btn{padding:9px 11px;font-size:10px}
+ #app .panel-head{align-items:flex-start}
+ #app .field textarea{min-height:48dvh}
+ #app .tabs{overflow-x:auto;scrollbar-width:none}
+ #app .tabs button{flex:0 0 auto}
+ #app .modal-actions{flex-wrap:wrap}
+ .auth-modal{padding:24px 20px 20px}
+}
+@media(max-width:380px){
+ #app .stats{grid-template-columns:1fr 1fr}
+ #app .stat:last-child{display:none}
+ #app .user-chip{max-width:30vw}
+ #intro .hero h1{font-size:43px}
+}
+@media(prefers-reduced-motion:reduce){.scroll-progress{display:none}}
+
 </style></head><body><canvas id="stars"></canvas><div class="noise"></div><div class="scroll-progress"></div>
 <div id="intro">
 <header class="top"><a class="brand" href="#"> <span class="mark"></span> HOSPACE</a><nav><a href="#about">ABOUT</a><a href="#features">FEATURES</a><a href="#how">HOW IT WORKS</a></nav><button class="pill" onclick="openLogin()">내 공간 만들기 ↗</button></header>
@@ -44,48 +129,220 @@
 <section class="cta"><div class="kicker">YOUR UNIVERSE IS WAITING</div><h2>YOUR SPACE<br><span class="grad">STARTS HERE.</span></h2><p>당신의 아이디어가 머무를 곳. HOSPACE에서 시작하세요.</p><button class="primary" onclick="openLogin()">HOSPACE 시작하기 ↗</button></section>
 <footer class="footer"><b>HOSPACE</b><span>YOUR SPACE ON THE INTERNET.</span><span>© 2026 HOSPACE</span></footer></div>
 <div id="app" class="hidden"><header class="appbar"><a class="brand" href="#" onclick="go('home');return false"><span class="mark"></span> HOSPACE</a><div style="display:flex;gap:12px;align-items:center"><span class="user-chip" id="userChip">DEMO USER</span><button class="btn" onclick="logout()">로그아웃</button></div></header><div class="layout"><aside class="sidebar"><div class="side-label">WORKSPACE</div><button class="side-link active" data-page="home" onclick="go('home')"><span>⌂</span> 대시보드</button><button class="side-link" data-page="sites" onclick="go('sites')"><span>▤</span> 내 사이트</button><button class="side-link" data-page="create" onclick="go('create')"><span>＋</span> 주소 신청</button><div class="side-label">ACCOUNT</div><button class="side-link" data-page="settings" onclick="go('settings')"><span>⚙</span> 계정 설정</button></aside><main class="main" id="view"></main></div></div>
-<div class="overlay hidden" id="loginModal"><div class="modal"><div class="mono">WELCOME TO HOSPACE</div><h2>당신의 공간을 시작하세요.</h2><p>현재는 화면 확인을 위한 임시 로그인입니다. 입력한 이름은 이 브라우저에만 저장됩니다.</p><div class="field"><label>표시 이름</label><input id="loginName" maxlength="24" placeholder="이름을 입력하세요"></div><div class="modal-actions"><button class="btn" onclick="closeLogin()">취소</button><button class="btn primary-btn" onclick="login()">로그인하고 시작 ↗</button></div></div></div>
+<div class="overlay hidden" id="loginModal"><div class="modal auth-modal"><button class="modal-close" onclick="closeLogin()" aria-label="닫기">×</button><div class="mono">WELCOME TO HOSPACE</div><h2>어떤 계정으로 시작할까요?</h2><p>로그인 방식은 서로 독립적으로 작동합니다.</p><button class="auth-provider discord-provider" onclick="loginDiscord()"><span class="provider-icon">D</span><span><strong>Discord로 계속하기</strong><small>디스코드 계정 사용</small></span><span class="provider-arrow">↗</span></button><div class="auth-divider"><span>또는 TEND GROUP 계정</span></div><div class="field"><label for="loginEmail">이메일</label><input id="loginEmail" type="email" autocomplete="username" placeholder="account@example.com"></div><div class="field"><label for="loginPassword">비밀번호</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="비밀번호 입력" onkeydown="if(event.key==='Enter')loginTend()"></div><button class="btn primary-btn auth-submit" onclick="loginTend()">TEND GROUP 계정으로 로그인</button><p class="auth-foot">계정이 없나요? <a href="https://tendsite.shop/account/" target="_blank" rel="noopener">TEND Account에서 만들기 ↗</a></p><p class="auth-error" id="authError" role="alert"></p></div></div>
 <div class="overlay hidden" id="createModal"><div class="modal"><div class="mono">NEW WEB SPACE</div><h2>새로운 주소 신청</h2><p>주소는 영문 소문자, 숫자, 하이픈으로 3~30자까지 만들 수 있습니다.</p><div class="field"><label>사이트 이름</label><input id="siteName" maxlength="35" placeholder="예: My Portfolio"></div><div class="field"><label>원하는 주소</label><div style="display:flex;align-items:center;gap:7px"><input id="siteSlug" maxlength="30" placeholder="my-space" style="min-width:0"><span class="muted">.hospace</span></div></div><div id="slugResult" class="muted">주소를 입력하면 사용 가능 여부를 확인합니다.</div><div class="modal-actions"><button class="btn" onclick="closeCreate()">취소</button><button class="btn primary-btn" onclick="createSite()">주소 신청하기 ↗</button></div></div></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const $=id=>document.getElementById(id);let data=JSON.parse(localStorage.getItem('hospace_demo_v2')||'{"user":"","sites":[]}'),current=null,tab='html';
-function save(){localStorage.setItem('hospace_demo_v2',JSON.stringify(data))}
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
-function openLogin(){$('loginModal').classList.remove('hidden');$('loginName').focus()}function closeLogin(){$('loginModal').classList.add('hidden')}
-function login(){let n=$('loginName').value.trim()||'HOSPACE USER';data.user=n;save();closeLogin();$('intro').classList.add('hidden');$('app').classList.remove('hidden');$('userChip').textContent=n.toUpperCase();go('home')}
-function logout(){data.user='';save();$('app').classList.add('hidden');$('intro').classList.remove('hidden')}
-function goNow(page){document.querySelectorAll('.side-link').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='home')home();if(page==='sites')sites();if(page==='create')createPage();if(page==='settings')settings();if(page==='editor')editor()}
+const SUPABASE_URL='https://jdzkfwstfdhumxaahltu.supabase.co';
+const SUPABASE_KEY='sb_publishable_iy5gzAfji-A37-jrTc2Blw_0vWMDumm';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storageKey:'hospace-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let session=null,user=null,sitesData=[],current=null,tab='html',profileName='';
+const RESERVED=['admin','api','dashboard','login','logout','signup','settings','support','www','hospace','tend','account','assets','auth'];
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function authError(t){$('authError').textContent=t||''}
+function openLogin(){$('loginModal').classList.remove('hidden');authError('');setTimeout(()=>$('loginEmail').focus(),50)}
+function closeLogin(){$('loginModal').classList.add('hidden')}
+async function loginTend(){
+ const email=$('loginEmail').value.trim(),password=$('loginPassword').value;
+ authError('');
+ if(!email||!password){authError('이메일과 비밀번호를 입력해 주세요.');return}
+ const b=document.querySelector('.auth-submit');b.disabled=true;b.textContent='로그인 중...';
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ b.disabled=false;b.textContent='TEND GROUP 계정으로 로그인';
+ if(error){authError('로그인에 실패했어요. 이메일과 비밀번호를 확인해 주세요.');return}
+ closeLogin();await enterApp(data.session);
+}
+async function loginDiscord(){
+ authError('');
+ const redirectTo=location.origin+location.pathname;
+ const {error}=await db.auth.signInWithOAuth({provider:'discord',options:{redirectTo}});
+ if(error)authError('Discord 로그인에 실패했어요: '+error.message);
+}
+async function logout(){
+ const {error}=await db.auth.signOut({scope:'local'});
+ if(error){toast('로그아웃하지 못했어요.');return}
+ session=null;user=null;sitesData=[];current=null;
+ $('app').classList.add('hidden');$('intro').classList.remove('hidden');history.replaceState(null,'',location.pathname);
+}
+async function enterApp(nextSession){
+ session=nextSession;user=nextSession?.user||null;
+ if(!user){showIntroOrPublic();return}
+ $('intro').classList.add('hidden');$('app').classList.remove('hidden');
+ const meta=user.user_metadata||{};
+ profileName=meta.display_name||meta.full_name||meta.name||user.email?.split('@')[0]||'HOSPACE USER';
+ try{
+  const p=await db.from('tend_group_profiles').select('display_name,username').eq('user_id',user.id).maybeSingle();
+  if(p.data)profileName=p.data.display_name||p.data.username||profileName;
+ }catch(e){}
+ $('userChip').textContent=profileName;
+ await loadSites();
+ go('home');
+}
+async function loadSites(){
+ if(!user)return;
+ const {data,error}=await db.from('hospace_sites').select('id,owner_id,name,slug,html,css,js,published,created_at,updated_at').eq('owner_id',user.id).order('updated_at',{ascending:false});
+ if(error){toast('사이트 목록을 불러오지 못했어요.');console.error(error);return}
+ sitesData=data||[];
+}
+function showIntroOrPublic(){
+ const slug=getPublicSlug();
+ if(slug){loadPublicSite(slug);return}
+ $('app').classList.add('hidden');$('intro').classList.remove('hidden');
+}
+function getPublicSlug(){
+ const q=new URLSearchParams(location.search).get('site');if(q)return q.toLowerCase();
+ const parts=location.pathname.split('/').filter(Boolean);
+ if(parts.length>=2&&parts[0]==='hospace')return parts[1].toLowerCase();
+ if(parts.length>=1&&parts[0]!=='hospace')return parts[0].toLowerCase();
+ return '';
+}
+async function loadPublicSite(slug){
+ $('intro').classList.add('hidden');$('app').classList.add('hidden');
+ let root=document.getElementById('publicRoot');
+ if(!root){root=document.createElement('div');root.id='publicRoot';document.body.appendChild(root)}
+ root.innerHTML='<div class="public-view"><div class="public-toolbar"><strong>HOSPACE</strong><button class="btn" onclick="location.href=location.pathname">HOSPACE 홈</button></div><div style="padding:30px;text-align:center;color:#aab4d0">페이지를 불러오는 중...</div></div>';
+ const {data,error}=await db.from('hospace_sites').select('name,slug,html,css,js,published').eq('slug',slug).eq('published',true).maybeSingle();
+ if(error||!data){root.innerHTML='<div class="public-view"><div class="public-toolbar"><strong>HOSPACE</strong><button class="btn" onclick="location.href=location.pathname">홈으로</button></div><div class="empty" style="margin:50px 20px">존재하지 않거나 비공개된 페이지입니다.</div></div>';return}
+ document.title=data.name+' — HOSPACE';
+ const doc=composeDocument(data);
+ root.innerHTML='<div class="public-view"><div class="public-toolbar"><strong>'+esc(data.name)+'</strong><button class="btn" onclick="location.href=location.pathname">HOSPACE 홈</button></div><iframe class="public-frame" title="'+esc(data.name)+'" sandbox="allow-scripts allow-forms allow-popups" referrerpolicy="no-referrer"></iframe></div>';
+ root.querySelector('iframe').srcdoc=doc;
+}
+function composeDocument(s){
+ let source=s.html||'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(s.name)+'</title></head><body><h1>'+esc(s.name)+'</h1></body></html>';
+ const style='<style>'+String(s.css||'').replace(/<\/style/gi,'<\\/style')+'</style>';
+ const js='<script>'+String(s.js||'').replace(/<\/script/gi,'<\\/script')+'<\/script>';
+ if(/<\/head>/i.test(source))source=source.replace(/<\/head>/i,style+'</head>');else source=style+source;
+ if(/<\/body>/i.test(source))source=source.replace(/<\/body>/i,js+'</body>');else source+=js;
+ return source;
+}
+function goNow(page){
+ if(!user){openLogin();return}
+ document.querySelectorAll('.side-link').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ if(page==='home')home();if(page==='sites')sites();if(page==='create')createPage();if(page==='settings')settings();if(page==='editor')editor();
+}
 function go(page){if(document.startViewTransition){document.startViewTransition(()=>goNow(page))}else goNow(page)}
-function home(){$('view').innerHTML='<div class="mono">YOUR CONTROL ROOM / OVERVIEW</div><h1 class="page-title">다시, 나만의 공간으로.</h1><p class="sub">당신의 웹 공간을 한곳에서 관리하세요.</p><div class="stats"><div class="stat"><small>MY SITES</small><strong>'+data.sites.length+'</strong></div><div class="stat"><small>PUBLISHED</small><strong>'+data.sites.filter(s=>s.published).length+'</strong></div><div class="stat"><small>WORKSPACE</small><strong style="font-size:16px;color:#8de9ef">● READY</strong></div></div><section class="panel"><div class="panel-head"><h3>최근 작업</h3><button class="btn" onclick="go(\'sites\')">전체 보기 ↗</button></div>'+siteRows()+'</section><div style="margin-top:15px;display:flex;justify-content:flex-end"><button class="btn primary-btn" onclick="openCreate()">＋ 새 사이트 만들기</button></div>'}
-function siteRows(){if(!data.sites.length)return '<div class="empty">아직 등록된 사이트가 없습니다.<br><br><button class="btn primary-btn" onclick="openCreate()">첫 주소 신청하기 ↗</button></div>';return '<div class="site-list">'+data.sites.map(s=>'<div class="site"><div><div class="site-name">'+esc(s.name)+'</div><div class="site-url">hospace.tendsite.shop/'+esc(s.slug)+'</div></div><div style="display:flex;align-items:center;gap:12px"><span class="status">'+(s.published?'● Published':'○ Draft')+'</span><button class="btn" onclick="editSite(\''+s.id+'\')">관리</button></div></div>').join('')+'</div>'}
-function sites(){$('view').innerHTML='<div class="mono">YOUR WEB SPACES</div><h1 class="page-title">내 사이트</h1><p class="sub">만들어 둔 사이트를 관리하고 편집하세요.</p><div class="panel">'+siteRows()+'</div><div style="margin-top:18px"><button class="btn primary-btn" onclick="openCreate()">＋ 새 사이트 만들기</button></div>'}
-function createPage(){$('view').innerHTML='<div class="mono">CLAIM YOUR ADDRESS</div><h1 class="page-title">새로운 공간을 만드세요.</h1><p class="sub">원하는 주소를 신청하고 나만의 페이지를 제작할 수 있습니다.</p><div class="panel" style="max-width:650px"><h3>나만의 주소 신청</h3><p class="muted">주소는 생성 후에도 변경할 수 있습니다. 현재 데모에서는 이 브라우저 안에서만 중복을 확인합니다.</p><button class="btn primary-btn" onclick="openCreate()">주소 신청 시작 ↗</button></div>'}
-function settings(){$('view').innerHTML='<div class="mono">ACCOUNT</div><h1 class="page-title">계정 설정</h1><p class="sub">현재 데모 계정 정보입니다.</p><div class="panel" style="max-width:600px"><div class="field"><label>표시 이름</label><input id="newUser" value="'+esc(data.user)+'"></div><button class="btn primary-btn" onclick="data.user=$('+"'newUser'"+').value.trim()||data.user;save();$('+"'userChip'"+').textContent=data.user.toUpperCase();toast('+"'변경 사항을 저장했어요.'"+')">저장하기</button></div>'}
-function openCreate(){$('createModal').classList.remove('hidden');$('siteName').value='';$('siteSlug').value='';$('slugResult').textContent='주소를 입력하면 사용 가능 여부를 확인합니다.'}function closeCreate(){$('createModal').classList.add('hidden')}
-$('siteSlug').addEventListener('input',()=>{let slug=$('siteSlug').value.toLowerCase().replace(/[^a-z0-9-]/g,'');$('siteSlug').value=slug;let ok=/^[a-z0-9-]{3,30}$/.test(slug)&&!['admin','api','dashboard','login','logout','signup','settings','support','www','hospace','tend'].includes(slug)&&!data.sites.some(s=>s.slug===slug);$('slugResult').textContent=!slug?'주소를 입력하면 사용 가능 여부를 확인합니다.':ok?'✓ 사용 가능한 주소입니다.':'사용할 수 없는 주소입니다. 다른 주소를 입력하세요.';$('slugResult').style.color=ok?'#8de9ef':'#ff9baf'});
-function createSite(){let name=$('siteName').value.trim(),slug=$('siteSlug').value.trim(),reserved=['admin','api','dashboard','login','logout','signup','settings','support','www','hospace','tend'];if(!name||!/^[a-z0-9-]{3,30}$/.test(slug)||reserved.includes(slug)||data.sites.some(s=>s.slug===slug)){toast('이름과 사용 가능한 주소를 확인해 주세요.');return}let s={id:Date.now().toString(),name,slug,published:false,html:'<!doctype html>\n<html lang="ko">\n<head><meta charset="utf-8"><title>'+name+'</title></head>\n<body>\n  <h1>'+name+'</h1>\n  <p>나만의 HOSPACE 페이지입니다.</p>\n</body>\n</html>',css:'body { font-family: sans-serif; padding: 48px; }',js:''};data.sites.push(s);save();closeCreate();current=s.id;go('editor');toast('새로운 공간을 만들었어요.')}
+function siteRows(){
+ if(!sitesData.length)return '<div class="empty">아직 등록한 사이트가 없습니다.<br><br><button class="btn primary-btn" onclick="openCreate()">첫 사이트 만들기</button></div>';
+ return '<div class="site-list">'+sitesData.map(s=>'<div class="site"><div><div class="site-name">'+esc(s.name)+'</div><div class="site-url">hospace.tendsite.shop/'+esc(s.slug)+'</div></div><div style="display:flex;align-items:center;gap:9px"><span class="status">'+(s.published?'● 게시됨':'○ 비공개')+'</span><button class="btn" onclick="editSite(\''+s.id+'\')">관리</button></div></div>').join('')+'</div>';
+}
+function home(){
+ $('view').innerHTML='<div class="mono">YOUR CONTROL ROOM / OVERVIEW</div><h1 class="page-title">다시, 나만의 공간으로.</h1><p class="sub">당신의 웹 공간을 한곳에서 관리하세요.</p><div class="stats"><div class="stat"><small>MY SITES</small><strong>'+sitesData.length+'</strong></div><div class="stat"><small>PUBLISHED</small><strong>'+sitesData.filter(s=>s.published).length+'</strong></div><div class="stat"><small>WORKSPACE</small><strong style="font-size:16px;color:#8de9ef">● READY</strong></div></div><section class="panel"><div class="panel-head"><h3>최근 작업</h3><button class="btn" onclick="go(\'sites\')">전체 보기 ↗</button></div>'+siteRows()+'</section><div style="margin-top:15px;display:flex;justify-content:flex-end"><button class="btn primary-btn" onclick="openCreate()">＋ 새 사이트 만들기</button></div>';
+}
+function sites(){
+ $('view').innerHTML='<div class="mono">YOUR WEB SPACES</div><h1 class="page-title">내 사이트</h1><p class="sub">만들어 둔 사이트를 관리하고 편집하세요.</p><div class="panel">'+siteRows()+'</div><div style="margin-top:18px"><button class="btn primary-btn" onclick="openCreate()">＋ 새 사이트 만들기</button></div>';
+}
+function createPage(){
+ $('view').innerHTML='<div class="mono">CLAIM YOUR ADDRESS</div><h1 class="page-title">새로운 공간을 만드세요.</h1><p class="sub">원하는 주소를 신청하고 나만의 페이지를 제작할 수 있습니다.</p><div class="panel" style="max-width:650px"><h3>나만의 주소 신청</h3><p class="muted">주소는 전체 HOSPACE 사용자 사이에서 중복될 수 없습니다. 신청 시 서버에서 최종 확인합니다.</p><button class="btn primary-btn" onclick="openCreate()">주소 신청 시작 ↗</button></div>';
+}
+function settings(){
+ $('view').innerHTML='<div class="mono">ACCOUNT</div><h1 class="page-title">계정 설정</h1><p class="sub">HOSPACE 계정 정보</p><div class="panel" style="max-width:600px"><div class="field"><label>로그인 이메일</label><input value="'+esc(user?.email||'Discord 계정')+'" disabled></div><div class="field"><label>표시 이름</label><input id="newUser" maxlength="32" value="'+esc(profileName)+'"></div><button class="btn primary-btn" onclick="saveProfile()">변경 사항 저장</button><p class="muted" style="margin-top:14px">TEND GROUP 계정의 이메일과 비밀번호는 <a href="https://tendsite.shop/account/" target="_blank" rel="noopener" style="text-decoration:underline">TEND Account</a>에서 관리할 수 있습니다.</p></div>';
+}
+async function saveProfile(){
+ const n=$('newUser').value.trim();if(!n){toast('표시 이름을 입력해 주세요.');return}
+ const {error}=await db.auth.updateUser({data:{display_name:n}});
+ if(error){toast('이름을 변경하지 못했어요.');return}
+ profileName=n;$('userChip').textContent=n;toast('표시 이름을 변경했어요.');
+}
+function openCreate(){
+ if(!user){openLogin();return}
+ $('createModal').classList.remove('hidden');$('siteName').value='';$('siteSlug').value='';$('slugResult').textContent='주소를 입력하면 형식을 확인합니다. 신청 시 서버에서 중복 여부를 검사합니다.';
+}
+function closeCreate(){$('createModal').classList.add('hidden')}
+$('siteSlug').addEventListener('input',()=>{
+ const slug=$('siteSlug').value.toLowerCase().replace(/[^a-z0-9-]/g,'');$('siteSlug').value=slug;
+ const ok=/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/.test(slug)&&!RESERVED.includes(slug);
+ $('slugResult').textContent=!slug?'주소를 입력하면 사용 가능 여부를 확인합니다.':ok?'형식이 올바릅니다. 최종 중복 여부는 신청 시 확인합니다.':'주소 형식을 확인해 주세요. (3~30자)';
+ $('slugResult').style.color=ok?'#8de9ef':'#ff9baf';
+});
+async function createSite(){
+ const name=$('siteName').value.trim(),slug=$('siteSlug').value.trim();
+ if(!name||name.length>50||!/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/.test(slug)||RESERVED.includes(slug)){toast('이름과 주소를 확인해 주세요.');return}
+ const htmlCode='<!doctype html>\n<html lang="ko">\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(name)+'</title></head>\n<body>\n  <main style="max-width:900px;margin:12vh auto;padding:24px;font-family:system-ui"><h1>'+esc(name)+'</h1><p>나만의 HOSPACE 페이지입니다.</p></main>\n</body>\n</html>';
+ const {data,error}=await db.from('hospace_sites').insert({owner_id:user.id,name,slug,html:htmlCode,css:'body { font-family: system-ui, sans-serif; margin: 0; }',js:'',published:false}).select().single();
+ if(error){console.error(error);toast(error.code==='23505'?'이미 사용 중인 주소입니다. 다른 주소를 선택해 주세요.':'사이트를 만들지 못했어요. 잠시 후 다시 시도해 주세요.');return}
+ sitesData.unshift(data);current=data.id;closeCreate();go('editor');toast('새 사이트를 만들었어요.');
+}
 function editSite(id){current=id;go('editor')}
-function getSite(){return data.sites.find(s=>s.id===current)}
-function editor(){let s=getSite();if(!s){go('sites');return}$('view').innerHTML='<div class="mono">SITE WORKSPACE / EDITOR</div><div style="display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap"><div><h1 class="page-title">'+esc(s.name)+'</h1><p class="sub">hospace.tendsite.shop/'+esc(s.slug)+'</p></div><div style="display:flex;gap:8px"><button class="btn" onclick="preview()">미리보기 ↗</button><button class="btn primary-btn" onclick="togglePublish()">'+(s.published?'비공개로 전환':'게시하기')+'</button></div></div><div class="panel"><div class="tabs"><button class="'+(tab==='html'?'active':'')+'" onclick="setTab(\'html\')">HTML</button><button class="'+(tab==='css'?'active':'')+'" onclick="setTab(\'css\')">CSS</button><button class="'+(tab==='js'?'active':'')+'" onclick="setTab(\'js\')">JavaScript</button></div><textarea id="code" spellcheck="false"></textarea><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><span class="muted">코드는 이 브라우저에 임시 저장됩니다.</span><div><label class="btn">파일 불러오기<input id="fileInput" type="file" accept=".html,.htm,.css,.js" hidden></label> <button class="btn primary-btn" onclick="saveCode()">저장하기</button></div></div></div><div style="margin-top:14px"><button class="btn" onclick="renameSite()">사이트 정보 변경</button> <button class="btn" onclick="deleteSite()">사이트 삭제</button></div>';loadCode();$('fileInput').addEventListener('change',importFile)}
-function loadCode(){let s=getSite();$('code').value=s[tab]||''}
-function saveCode(){let s=getSite();s[tab]=$('code').value;save();toast('코드를 저장했어요.')}
-function setTab(t){let s=getSite();s[tab]=$('code').value;tab=t;save();editor()}
-function importFile(e){let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{let ext=f.name.split('.').pop().toLowerCase();tab=ext==='css'?'css':ext==='js'?'js':'html';getSite()[tab]=reader.result;save();editor();toast('파일을 불러왔어요.')};reader.readAsText(f)}
-function preview(){saveCode();let s=getSite(),html=s.html.replace('</head>','<style>'+s.css.replace(/<\/style/gi,'<\\/style')+'</style></head>').replace('</body>','<script>'+s.js.replace(/<\/script/gi,'<\\/script')+'<\\/script></body>');let win=window.open('','_blank');if(!win){toast('팝업을 허용해 주세요.');return}win.document.open();win.document.write(html);win.document.close()}
-function togglePublish(){let s=getSite();s.published=!s.published;save();editor();toast(s.published?'게시 상태로 변경했어요.':'비공개로 변경했어요.')}
-function renameSite(){let s=getSite(),n=prompt('사이트 이름',s.name);if(n&&n.trim()){s.name=n.trim();save();editor()}}
-function deleteSite(){if(!confirm('이 사이트를 삭제할까요?'))return;data.sites=data.sites.filter(s=>s.id!==current);save();current=null;go('sites');toast('사이트를 삭제했어요.')}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-if(data.user){$('intro').classList.add('hidden');$('app').classList.remove('hidden');$('userChip').textContent=data.user.toUpperCase();go('home')}
-document.querySelectorAll('.primary,.pill,.btn').forEach(el=>{el.addEventListener('pointermove',e=>{if(matchMedia('(pointer:fine)').matches){const r=el.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);el.style.transform='translate('+dx*.12+'px,'+dy*.16+'px)'}});el.addEventListener('pointerleave',()=>el.style.transform='')});
-const heroPlanet=document.querySelector('.planet');addEventListener('scroll',()=>{if(heroPlanet&&innerWidth>800){heroPlanet.style.translate='0 '+Math.min(scrollY*.12,90)+'px'}} ,{passive:true});
-
-/* Scroll-aware editorial interactions: reveal, active story, layered pointer depth */
+function getSite(){return sitesData.find(s=>s.id===current)}
+function editor(){
+ const s=getSite();if(!s){go('sites');return}
+ $('view').innerHTML='<div class="mono">SITE WORKSPACE / EDITOR</div><div style="display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap"><div><h1 class="page-title">'+esc(s.name)+'</h1><p class="sub">hospace.tendsite.shop/'+esc(s.slug)+'</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="preview()">미리보기 ↗</button><button class="btn primary-btn" onclick="togglePublish()">'+(s.published?'비공개로 전환':'게시하기')+'</button></div></div><div class="panel"><div class="tabs"><button class="'+(tab==='html'?'active':'')+'" onclick="setTab(\'html\')">HTML</button><button class="'+(tab==='css'?'active':'')+'" onclick="setTab(\'css\')">CSS</button><button class="'+(tab==='js'?'active':'')+'" onclick="setTab(\'js\')">JavaScript</button></div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><span class="muted">저장하면 계정에 연결되어 다른 기기에서도 이어서 편집할 수 있습니다.</span><div style="display:flex;gap:7px;flex-wrap:wrap"><label class="btn">파일 불러오기<input id="fileInput" type="file" accept=".html,.htm,.css,.js" hidden></label><button class="btn primary-btn" onclick="saveCode()">저장하기</button></div></div></div><div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="renameSite()">사이트 정보 변경</button><button class="btn" onclick="deleteSite()">사이트 삭제</button></div><p class="muted" style="margin-top:14px">공개 주소: <a href="'+publicUrl(s.slug)+'" target="_blank" rel="noopener" style="text-decoration:underline">'+esc(publicUrl(s.slug))+'</a></p>';
+ loadCode();$('fileInput').addEventListener('change',importFile);
+}
+function publicUrl(slug){return location.origin+location.pathname+'?site='+encodeURIComponent(slug)}
+function loadCode(){const s=getSite();if($('code'))$('code').value=s?.[tab]||''}
+async function saveCode(){
+ const s=getSite();if(!s)return;s[tab]=$('code').value;
+ const {data,error}=await db.from('hospace_sites').update({[tab]:s[tab],updated_at:new Date().toISOString()}).eq('id',s.id).eq('owner_id',user.id).select().single();
+ if(error){toast('저장하지 못했어요. 다시 시도해 주세요.');console.error(error);return}
+ Object.assign(s,data);toast('서버에 저장했어요.');
+}
+function setTab(t){const s=getSite();if(!s)return;s[tab]=$('code').value;tab=t;editor()}
+function importFile(e){
+ const file=e.target.files?.[0];if(!file)return;
+ if(file.size>1024*1024){toast('파일은 1MB 이하만 불러올 수 있어요.');return}
+ const ext=file.name.split('.').pop().toLowerCase();tab=ext==='css'?'css':ext==='js'?'js':'html';
+ const reader=new FileReader();reader.onload=()=>{const s=getSite();s[tab]=String(reader.result||'');editor();toast('파일을 불러왔어요. 저장을 눌러 반영하세요.')};reader.readAsText(file);
+}
+function preview(){
+ const s=getSite();if(!s)return;s[tab]=$('code').value;
+ const w=window.open('','_blank');if(!w){toast('팝업을 허용해 주세요.');return}
+ w.document.open();w.document.write(composeDocument(s));w.document.close();
+}
+async function togglePublish(){
+ const s=getSite();if(!s)return;
+ const next=!s.published;
+ const {data,error}=await db.from('hospace_sites').update({published:next,updated_at:new Date().toISOString()}).eq('id',s.id).eq('owner_id',user.id).select().single();
+ if(error){toast('게시 상태를 변경하지 못했어요.');console.error(error);return}
+ Object.assign(s,data);editor();toast(next?'사이트를 게시했어요.':'사이트를 비공개로 전환했어요.');
+}
+async function renameSite(){
+ const s=getSite();if(!s)return;const n=prompt('사이트 이름',s.name);if(!n?.trim())return;
+ const {data,error}=await db.from('hospace_sites').update({name:n.trim(),updated_at:new Date().toISOString()}).eq('id',s.id).eq('owner_id',user.id).select().single();
+ if(error){toast('이름을 변경하지 못했어요.');return}Object.assign(s,data);editor();
+}
+async function deleteSite(){
+ const s=getSite();if(!s||!confirm('이 사이트를 영구 삭제할까요?'))return;
+ const {error}=await db.from('hospace_sites').delete().eq('id',s.id).eq('owner_id',user.id);
+ if(error){toast('삭제하지 못했어요.');return}
+ sitesData=sitesData.filter(x=>x.id!==s.id);current=null;go('sites');toast('사이트를 삭제했어요.');
+}
+function getPublicSlug(){
+ const q=new URLSearchParams(location.search).get('site');if(q)return q.toLowerCase();
+ const parts=location.pathname.split('/').filter(Boolean);
+ if(parts.length>=2&&parts[0]==='hospace')return parts[1].toLowerCase();
+ if(parts.length>=1&&parts[0]!=='hospace')return parts[0].toLowerCase();
+ return '';
+}
+function showIntroOrPublic(){
+ const slug=getPublicSlug();if(slug){loadPublicSite(slug);return}
+ $('app').classList.add('hidden');$('intro').classList.remove('hidden');
+}
+async function init(){
+ const {data,error}=await db.auth.getSession();
+ if(error)console.error(error);
+ if(data.session)await enterApp(data.session);else showIntroOrPublic();
+}
+db.auth.onAuthStateChange((event,nextSession)=>{
+ if(event==='SIGNED_IN'||event==='TOKEN_REFRESHED'||event==='SIGNED_OUT'){
+  setTimeout(()=>{if(nextSession)enterApp(nextSession);else{session=null;user=null;sitesData=[];showIntroOrPublic()}},0);
+ }
+});
+init().catch(e=>{console.error(e);showIntroOrPublic()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLogin();closeCreate()}});
+document.querySelectorAll('.primary,.pill,.btn').forEach(el=>{
+ el.addEventListener('pointermove',e=>{if(matchMedia('(pointer:fine)').matches){const r=el.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);el.style.transform='translate('+dx*.08+'px,'+dy*.1+'px)'}});
+ el.addEventListener('pointerleave',()=>el.style.transform='');
+});
+const heroPlanet=document.querySelector('.planet');
+addEventListener('scroll',()=>{if(heroPlanet&&innerWidth>800)heroPlanet.style.translate='0 '+Math.min(scrollY*.12,90)+'px'},{passive:true});
 const revealNodes=document.querySelectorAll('#intro .hero > div, #intro .intro-section, #intro .feature, #intro .story-head, #intro .story-visual, #intro .story-step, #intro .manifesto-inner, #intro .cta > *');
-revealNodes.forEach((el,i)=>{if(!el.classList.contains('hero'))el.setAttribute('data-reveal','');el.style.transitionDelay=(i%4)*70+'ms'});
-if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');revealObserver.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -7% 0px'});revealNodes.forEach(el=>revealObserver.observe(el))}
-const storySteps=[...document.querySelectorAll('.story-step')];if('IntersectionObserver' in window){const stepObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){storySteps.forEach(s=>s.classList.remove('is-active'));e.target.classList.add('is-active')}}),{threshold:.55});storySteps.forEach(s=>stepObserver.observe(s))}
-const visual=document.querySelector('.story-visual');if(visual&&matchMedia('(pointer:fine)').matches){visual.addEventListener('pointermove',e=>{const r=visual.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;visual.style.setProperty('--px',x);visual.style.setProperty('--py',y);visual.querySelector('.mini-window').style.transform='translate(calc(-50% + '+x*12+'px),calc(-50% + '+y*12+'px)) rotateY('+x*10+'deg) rotateX('+(-y*7)+'deg)'});visual.addEventListener('pointerleave',()=>visual.querySelector('.mini-window').style.transform='')}
-const introRoot=document.querySelector('#intro');if(introRoot&&matchMedia('(pointer:fine)').matches){introRoot.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;introRoot.style.setProperty('--pointer-x',x);introRoot.style.setProperty('--pointer-y',y);const p=introRoot.querySelector('.planet');if(p&&!e.target.closest('.story-visual'))p.style.transform='translate3d('+x*18+'px,'+y*14+'px,0) rotate('+x*3+'deg)'});introRoot.addEventListener('pointerleave',()=>{const p=introRoot.querySelector('.planet');if(p)p.style.transform=''})}
-
-const c=$('stars'),ctx=c.getContext('2d');let W,H,D,stars=[];function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';ctx.setTransform(D,0,0,D,0,0);stars=Array.from({length:Math.min(220,Math.floor(W*H/6500))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,p:Math.random()*6,s:Math.random()*.015+.004}))}function draw(t){ctx.clearRect(0,0,W,H);stars.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle='rgba(210,224,255,'+(.35+Math.sin(t*.001*s.s*1000+s.p)*.25)+')';ctx.fill()});requestAnimationFrame(draw)}resize();requestAnimationFrame(draw);addEventListener('resize',resize);
+revealNodes.forEach((el,i)=>{el.setAttribute('data-reveal','');el.style.transitionDelay=(i%4)*70+'ms'});
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -7% 0px'});revealNodes.forEach(el=>observer.observe(el))}
+const c=$('stars'),ctx=c.getContext('2d');let W,H,D,stars=[];
+function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';ctx.setTransform(D,0,0,D,0,0);stars=Array.from({length:Math.min(180,Math.floor(W*H/7500))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+.2,p:Math.random()*6,s:Math.random()*.015+.004}))}
+function draw(t){ctx.clearRect(0,0,W,H);stars.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle='rgba(210,224,255,'+(.35+Math.sin(t*.001*s.s*1000+s.p)*.25)+')';ctx.fill()});requestAnimationFrame(draw)}
+resize();requestAnimationFrame(draw);addEventListener('resize',resize);
 </script></body></html>
