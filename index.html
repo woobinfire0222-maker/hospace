@@ -321,6 +321,8 @@ function showIntroOrPublic(){
  $('app').classList.add('hidden');$('intro').classList.remove('hidden');
 }
 async function init(){
+ const slug=getPublicSlug();
+ if(slug){await loadPublicSite(slug);return}
  const {data,error}=await db.auth.getSession();
  if(error)console.error(error);
  if(data.session)await enterApp(data.session);else showIntroOrPublic();
