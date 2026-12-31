@@ -225,7 +225,7 @@ function goNow(page){
 function go(page){if(document.startViewTransition){document.startViewTransition(()=>goNow(page))}else goNow(page)}
 function siteRows(){
  if(!sitesData.length)return '<div class="empty">아직 등록한 사이트가 없습니다.<br><br><button class="btn primary-btn" onclick="openCreate()">첫 사이트 만들기</button></div>';
- return '<div class="site-list">'+sitesData.map(s=>'<div class="site"><div><div class="site-name">'+esc(s.name)+'</div><div class="site-url">hospace.tendsite.shop/'+esc(s.slug)+'</div></div><div style="display:flex;align-items:center;gap:9px"><span class="status">'+(s.published?'● 게시됨':'○ 비공개')+'</span><button class="btn" onclick="editSite(\''+s.id+'\')">관리</button></div></div>').join('')+'</div>';
+ return '<div class="site-list">'+sitesData.map(s=>'<div class="site"><div><div class="site-name">'+esc(s.name)+'</div><div class="site-url"><a href="'+esc(publicUrl(s.slug))+'" target="_blank" rel="noopener">'+esc(publicUrl(s.slug))+'</a></div></div><div style="display:flex;align-items:center;gap:9px"><span class="status">'+(s.published?'● 게시됨':'○ 비공개')+'</span><button class="btn" onclick="editSite(\''+s.id+'\')">관리</button></div></div>').join('')+'</div>';
 }
 function home(){
  $('view').innerHTML='<div class="mono">YOUR CONTROL ROOM / OVERVIEW</div><h1 class="page-title">다시, 나만의 공간으로.</h1><p class="sub">당신의 웹 공간을 한곳에서 관리하세요.</p><div class="stats"><div class="stat"><small>MY SITES</small><strong>'+sitesData.length+'</strong></div><div class="stat"><small>PUBLISHED</small><strong>'+sitesData.filter(s=>s.published).length+'</strong></div><div class="stat"><small>WORKSPACE</small><strong style="font-size:16px;color:#8de9ef">● READY</strong></div></div><section class="panel"><div class="panel-head"><h3>최근 작업</h3><button class="btn" onclick="go(\'sites\')">전체 보기 ↗</button></div>'+siteRows()+'</section><div style="margin-top:15px;display:flex;justify-content:flex-end"><button class="btn primary-btn" onclick="openCreate()">＋ 새 사이트 만들기</button></div>';
@@ -279,7 +279,7 @@ async function saveCode(){
  if(error){toast('저장하지 못했어요. 다시 시도해 주세요.');console.error(error);return}
  Object.assign(s,data);toast('서버에 저장했어요.');
 }
-function setTab(t){const s=getSite();if(!s)return;s[tab]=$('code').value;tab=t;editor()}
+async function setTab(t){const s=getSite();if(!s||t===tab)return;const previous=tab;s[previous]=$('code').value;const patch={[previous]:s[previous],updated_at:new Date().toISOString()};const {data,error}=await db.from('hospace_sites').update(patch).eq('id',s.id).eq('owner_id',user.id).select().single();if(error){toast('현재 코드를 저장하지 못했어요.');return}Object.assign(s,data);tab=t;editor()}
 function importFile(e){
  const file=e.target.files?.[0];if(!file)return;
  if(file.size>1024*1024){toast('파일은 1MB 이하만 불러올 수 있어요.');return}
