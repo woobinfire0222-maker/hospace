@@ -59,9 +59,7 @@ button,input,textarea{touch-action:manipulation}
 #app .panel{padding:clamp(14px,3vw,20px)}
 #app .page-title{font-size:clamp(25px,6vw,32px);overflow-wrap:anywhere}
 #app .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
-.public-view{min-height:100dvh;background:#080a16;color:#f2f4ff}
-.public-toolbar{position:sticky;top:0;z-index:10;padding:12px 16px;background:#080a16ed;border-bottom:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.public-frame{display:block;width:100%;height:calc(100dvh - 58px);border:0;background:white}
+.public-frame{position:fixed;inset:0;display:block;width:100%;height:100dvh;border:0;margin:0;padding:0;background:white}
 @media(max-width:800px){
  #intro .top{height:64px;padding-inline:18px}
  #intro .hero{min-height:auto;padding:36px 20px 58px;gap:14px}
@@ -230,13 +228,17 @@ async function loadPublicSite(slug){
  $('intro').classList.add('hidden');$('app').classList.add('hidden');
  let root=document.getElementById('publicRoot');
  if(!root){root=document.createElement('div');root.id='publicRoot';document.body.appendChild(root)}
- root.innerHTML='<div class="public-view"><div class="public-toolbar"><strong>HOSPACE</strong><button class="btn" onclick="location.href=location.pathname">HOSPACE 홈</button></div><div style="padding:30px;text-align:center;color:#aab4d0">페이지를 불러오는 중...</div></div>';
+ root.innerHTML='';
  const {data,error}=await db.from('hospace_sites').select('name,slug,html,css,js,published').eq('slug',slug).eq('published',true).maybeSingle();
- if(error||!data){root.innerHTML='<div class="public-view"><div class="public-toolbar"><strong>HOSPACE</strong><button class="btn" onclick="location.href=location.pathname">홈으로</button></div><div class="empty" style="margin:50px 20px">존재하지 않거나 비공개된 페이지입니다.</div></div>';return}
- document.title=data.name+' — HOSPACE';
- const doc=composeDocument(data);
- root.innerHTML='<div class="public-view"><div class="public-toolbar"><strong>'+esc(data.name)+'</strong><button class="btn" onclick="location.href=location.pathname">HOSPACE 홈</button></div><iframe class="public-frame" title="'+esc(data.name)+'" sandbox="allow-scripts allow-forms allow-popups" referrerpolicy="no-referrer"></iframe></div>';
- root.querySelector('iframe').srcdoc=doc;
+ if(error||!data){console.error('Public site could not be loaded:',error||'Not found');document.title='';return}
+ document.title='';
+ const frame=document.createElement('iframe');
+ frame.className='public-frame';
+ frame.title='사용자 웹사이트';
+ frame.setAttribute('sandbox','allow-scripts allow-forms allow-popups');
+ frame.setAttribute('referrerpolicy','no-referrer');
+ root.appendChild(frame);
+ frame.srcdoc=composeDocument(data);
 }
 function composeDocument(s){
  let source=s.html||'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(s.name)+'</title></head><body><h1>'+esc(s.name)+'</h1></body></html>';
