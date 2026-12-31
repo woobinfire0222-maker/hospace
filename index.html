@@ -287,10 +287,13 @@ $('siteSlug').addEventListener('input',()=>{
 async function createSite(){
  const name=$('siteName').value.trim(),slug=$('siteSlug').value.trim();
  if(!name||name.length>50||!/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/.test(slug)||RESERVED.includes(slug)){toast('이름과 주소를 확인해 주세요.');return}
- const htmlCode='<!doctype html>\n<html lang="ko">\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(name)+'</title></head>\n<body>\n  <main style="max-width:900px;margin:12vh auto;padding:24px;font-family:system-ui"><h1>'+esc(name)+'</h1><p>나만의 HOSPACE 페이지입니다.</p></main>\n</body>\n</html>';
- const {data,error}=await db.from('hospace_sites').insert({owner_id:user.id,name,slug,html:htmlCode,css:'body { font-family: system-ui, sans-serif; margin: 0; }',js:'',published:false}).select().single();
+ const chosenTemplate=pendingTemplate;
+ const htmlCode=chosenTemplate?.html||'<!doctype html>\n<html lang="ko">\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(name)+'</title></head>\n<body>\n  <main style="max-width:900px;margin:12vh auto;padding:24px;font-family:system-ui"><h1>'+esc(name)+'</h1><p>나만의 HOSPACE 페이지입니다.</p></main>\n</body>\n</html>';
+ const {data,error}=await db.from('hospace_sites').insert({owner_id:user.id,name,slug,html:htmlCode,css:chosenTemplate?.css||'body { font-family: system-ui, sans-serif; margin: 0; }',js:chosenTemplate?.js||'',published:false}).select().single();
  if(error){console.error(error);toast(error.code==='23505'?'이미 사용 중인 주소입니다. 다른 주소를 선택해 주세요.':'사이트를 만들지 못했어요. 잠시 후 다시 시도해 주세요.');return}
- sitesData.unshift(data);current=data.id;closeCreate();go('editor');toast('새 사이트를 만들었어요.');
+ sitesData.unshift(data);current=data.id;pendingTemplate=null;closeCreate();
+ if(chosenTemplate){const {error:countError}=await db.rpc('hospace_template_use',{template_id:chosenTemplate.id});if(countError)console.warn(countError);templateData=templateData.map(x=>x.id===chosenTemplate.id?{...x,uses_count:(x.uses_count||0)+1}:x)}
+ editorMode='visual';tab='html';go('editor');toast(chosenTemplate?'템플릿으로 새 사이트를 만들었어요.':'새 사이트를 만들었어요.');
 }
 function editSite(id){current=id;go('editor')}
 function getSite(){return sitesData.find(s=>s.id===current)}
@@ -306,7 +309,7 @@ function switchEditorMode(mode){
  editorMode=mode;editor();
 }
 function parseVisualDoc(){const s=getSite();return new DOMParser().parseFromString(s?.html||'<!doctype html><html><body></body></html>','text/html')}
-function visualChildren(doc){return Array.from(doc.body.children)}
+function visualChildren(doc){return Array.from(doc.body.querySelectorAll('h1,h2,h3,h4,h5,p,a,button,img,section,main,div,header,footer,nav,article,ul,ol,li'))}
 function refreshVisual(){
  const s=getSite();if(!s)return;
  const frame=$('visualFrame');if(frame)frame.srcdoc=composeDocument(s);
@@ -343,7 +346,7 @@ function rgbHex(value){
 function applyVisualEdit(){
  const s=getSite();if(!s)return;const doc=parseVisualDoc(),el=visualChildren(doc)[selectedBlock];if(!el)return;
  const text=$('visualText').value;
- if(el.children.length===0)el.textContent=text;else if(text!==((el.innerText||el.textContent||'').trim()))el.textContent=text;
+ if(el.tagName!=='IMG'){const node=Array.from(el.childNodes).find(n=>n.nodeType===3);if(node)node.nodeValue=text;else el.insertBefore(doc.createTextNode(text),el.firstChild)}
  el.style.color=$('visualColor').value;el.style.backgroundColor=$('visualBackground').value;
  const size=Math.max(8,Math.min(120,Number($('visualFontSize').value)||18));el.style.fontSize=size+'px';el.style.textAlign=$('visualAlign').value;
  s.html='<!doctype html>\n'+doc.documentElement.outerHTML;
@@ -446,7 +449,7 @@ function importFile(e){
  const reader=new FileReader();reader.onload=()=>{const s=getSite();s[tab]=String(reader.result||'');editor();toast('파일을 불러왔어요. 저장을 눌러 반영하세요.')};reader.readAsText(file);
 }
 function preview(){
- const s=getSite();if(!s)return;s[tab]=$('code').value;
+ const s=getSite();if(!s)return;if(editorMode==='code'&&$('code'))s[tab]=$('code').value;
  const w=window.open('','_blank');if(!w){toast('팝업을 허용해 주세요.');return}
  w.document.open();w.document.write(composeDocument(s));w.document.close();
 }
