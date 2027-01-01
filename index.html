@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050611"><title>HOSPACE — Your space on the internet</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050611"><title>HOSPACE — Your space on the internet</title><link rel="canonical" href="https://hospace.tendsite.shop/">
 <link rel="icon" type="image/svg+xml" href="assets/hospace-symbol.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#060713;--panel:#101326;--panel2:#151a32;--line:#ffffff16;--text:#f2f4ff;--muted:#9299b5;--blue:#9db2ff;--cyan:#8de9ef;--ease:cubic-bezier(.2,.8,.2,1)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,"Noto Sans KR",sans-serif}button,input,textarea{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}button{color:inherit}.mono{font:10px "DM Mono";letter-spacing:.14em;color:#9caddf}.hidden{display:none!important}
@@ -464,7 +464,7 @@ async function removeTemplate(id){
  if(error){toast('템플릿을 삭제하지 못했어요.');return}
  templateData=templateData.filter(x=>x.id!==id);renderTemplates();toast('템플릿을 삭제했어요.');
 }
-function publicUrl(slug){return location.origin+location.pathname+'?site='+encodeURIComponent(slug)}
+function publicUrl(slug){return 'https://hospace.tendsite.shop/?site='+encodeURIComponent(slug)}
 function loadCode(){const s=getSite();if($('code'))$('code').value=s?.[tab]||''}
 async function saveCode(){
  const s=getSite();if(!s)return;s[tab]=$('code').value;
