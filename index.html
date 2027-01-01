@@ -381,11 +381,21 @@ function deleteVisualBlock(){
  const s=getSite(),doc=parseVisualDoc(),el=visualChildren(doc)[selectedBlock];if(!s||!el)return;
  el.remove();selectedBlock=Math.max(0,selectedBlock-1);s.html='<!doctype html>\n'+doc.documentElement.outerHTML;refreshVisual();
 }
-function importVisualHtml(e){
- const file=e.target.files&&e.target.files[0];if(!file)return;
- if(file.size>1024*1024){toast('HTML 파일은 1MB 이하만 업로드할 수 있어요.');e.target.value='';return}
- if(!/\.html?$/i.test(file.name)){toast('HTML 파일만 업로드할 수 있어요.');e.target.value='';return}
- const reader=new FileReader();reader.onload=()=>{const s=getSite();if(!s)return;s.html=String(reader.result||'');selectedBlock=0;refreshVisual();toast('HTML 파일을 불러왔어요. 편집 후 저장해 주세요.')};reader.readAsText(file);e.target.value='';
+async function importVisualHtml(e){
+ const input=e.currentTarget||e.target,file=input.files&&input.files[0];if(!file)return;
+ try{
+  if(!/\.html?$/i.test(file.name)){toast('HTML 파일(.html 또는 .htm)만 업로드할 수 있어요.');return}
+  if(file.size>2*1024*1024){toast('HTML 파일은 2MB 이하만 업로드할 수 있어요.');return}
+  const source=await file.text();
+  if(!source.trim()){toast('비어 있는 HTML 파일이에요.');return}
+  if(source.length>2*1024*1024){toast('파일 내용이 너무 커요. 2MB 이하 파일을 사용해 주세요.');return}
+  const parsed=new DOMParser().parseFromString(source,'text/html');
+  if(!parsed||!parsed.documentElement){toast('HTML 파일을 읽을 수 없어요.');return}
+  const s=getSite();if(!s)return;
+  s.html=source;selectedBlock=0;refreshVisual();
+  toast('HTML 파일을 불러왔어요. 편집 후 저장해 주세요.');
+ }catch(error){console.error('HOSPACE visual HTML import failed:',error);toast('HTML 파일을 읽는 중 오류가 발생했어요. 다른 파일로 다시 시도해 주세요.')}
+ finally{input.value=''}
 }
 async function saveVisual(){
  const s=getSite();if(!s)return;
@@ -451,11 +461,21 @@ async function saveCode(){
  Object.assign(s,data);toast('서버에 저장했어요.');
 }
 async function setTab(t){const s=getSite();if(!s||t===tab)return;const previous=tab;s[previous]=$('code').value;const patch={[previous]:s[previous],updated_at:new Date().toISOString()};const {data,error}=await db.from('hospace_sites').update(patch).eq('id',s.id).eq('owner_id',user.id).select().single();if(error){toast('현재 코드를 저장하지 못했어요.');return}Object.assign(s,data);tab=t;editor()}
-function importFile(e){
- const file=e.target.files?.[0];if(!file)return;
- if(file.size>1024*1024){toast('파일은 1MB 이하만 불러올 수 있어요.');return}
- const ext=file.name.split('.').pop().toLowerCase();tab=ext==='css'?'css':ext==='js'?'js':'html';
- const reader=new FileReader();reader.onload=()=>{const s=getSite();s[tab]=String(reader.result||'');editor();toast('파일을 불러왔어요. 저장을 눌러 반영하세요.')};reader.readAsText(file);
+async function importFile(e){
+ const input=e.currentTarget||e.target,file=input.files&&input.files[0];if(!file)return;
+ try{
+  if(file.size>2*1024*1024){toast('파일은 2MB 이하만 불러올 수 있어요.');return}
+  const ext=file.name.split('.').pop().toLowerCase();
+  if(!['html','htm','css','js'].includes(ext)){toast('HTML, CSS, JS 파일만 업로드할 수 있어요.');return}
+  const source=await file.text();
+  if(!source.trim()){toast('비어 있는 파일이에요.');return}
+  const s=getSite();if(!s)return;
+  const nextTab=ext==='css'?'css':ext==='js'?'js':'html';
+  s[nextTab]=source;tab=nextTab;
+  const code=$('code');if(code)code.value=source;
+  toast('파일을 불러왔어요. 저장을 눌러 반영하세요.');
+ }catch(error){console.error('HOSPACE code file import failed:',error);toast('파일을 읽는 중 오류가 발생했어요. 다른 파일로 다시 시도해 주세요.')}
+ finally{input.value=''}
 }
 function preview(){
  const s=getSite();if(!s)return;if(editorMode==='code'&&$('code'))s[tab]=$('code').value;
