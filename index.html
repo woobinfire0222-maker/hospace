@@ -254,7 +254,7 @@ function composeDocument(s){
  const style='<style>'+String(s.css||'').replace(/<\/style/gi,'<\\/style')+'</style>';
  // srcdoc inherits the HOSPACE page URL as its base URL. Keep fragment links
  // inside the user's own document instead of navigating the iframe to HOSPACE.
- const linkGuard='<script>(()=>{document.addEventListener("click",event=>{const a=event.target.closest&&event.target.closest("a[href]");if(!a)return;const raw=a.getAttribute("href");if(!raw||raw==="#"||raw.startsWith("#")){event.preventDefault();if(raw&&raw.length>1){const target=document.getElementById(decodeURIComponent(raw.slice(1)))||document.querySelector('[name="'+CSS.escape(decodeURIComponent(raw.slice(1)))+'"]');if(target)target.scrollIntoView({behavior:"smooth",block:"start"});else if(raw==="#")window.scrollTo({top:0,behavior:"smooth"});}}},true)})();<\/script>';
+ const linkGuard='<script>(()=>{document.addEventListener("click",event=>{const a=event.target.closest&&event.target.closest("a[href]");if(!a)return;const raw=a.getAttribute("href");if(!raw||raw==="#"||raw.startsWith("#")){event.preventDefault();if(raw&&raw.length>1){const id=decodeURIComponent(raw.slice(1));const target=document.getElementById(id)||document.getElementsByName(id)[0];if(target)target.scrollIntoView({behavior:"smooth",block:"start"});else if(raw==="#")window.scrollTo({top:0,behavior:"smooth"});}}},true)})();<\/script>';
  const js='<script>'+String(s.js||'').replace(/<\/script/gi,'<\\/script')+'<\/script>';
  if(/<\/head>/i.test(source))source=source.replace(/<\/head>/i,style+'</head>');else source=style+source;
  if(/<\/body>/i.test(source))source=source.replace(/<\/body>/i,linkGuard+js+'</body>');else source+=linkGuard+js;
